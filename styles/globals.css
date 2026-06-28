@@ -1,0 +1,118 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background: #1e3a29;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: #1e3a29;
+  font-family: var(--font-sans), Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #e58b1e;
+  color: #ffffff;
+}
+
+.stage-loading {
+  display: grid;
+  min-width: 140px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(30, 58, 41, 0.64);
+  color: #f4e7d0;
+  font-family: var(--font-display), Impact, sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  padding: 12px 22px;
+  backdrop-filter: blur(18px);
+}
+
+.sertao-texture {
+  background:
+    radial-gradient(circle at 20% 22%, rgba(244, 231, 208, 0.22), transparent 22%),
+    radial-gradient(circle at 82% 16%, rgba(229, 139, 30, 0.2), transparent 24%),
+    linear-gradient(115deg, rgba(93, 58, 26, 0.42), transparent 36%),
+    repeating-linear-gradient(94deg, rgba(244, 231, 208, 0.06) 0, rgba(244, 231, 208, 0.06) 1px, transparent 1px, transparent 9px),
+    #1e3a29;
+}
+
+.cactus {
+  position: absolute;
+  width: 78px;
+  height: 260px;
+  border: 16px solid rgba(244, 231, 208, 0.3);
+  border-bottom: 0;
+  border-radius: 44px 44px 0 0;
+  transform-origin: bottom;
+}
+
+.cactus::before,
+.cactus::after {
+  content: "";
+  position: absolute;
+  top: 80px;
+  width: 76px;
+  height: 92px;
+  border: 14px solid rgba(244, 231, 208, 0.24);
+  border-bottom: 0;
+  border-radius: 38px 38px 0 0;
+}
+
+.cactus::before {
+  left: -76px;
+}
+
+.cactus::after {
+  right: -76px;
+}
+
+.cactus-left {
+  bottom: 4vh;
+  left: 5vw;
+  opacity: 0.55;
+}
+
+.cactus-right {
+  right: 6vw;
+  bottom: 8vh;
+  height: 320px;
+  opacity: 0.42;
+}
+
+.cactus-small {
+  left: 18vw;
+  bottom: -1vh;
+  height: 160px;
+  transform: scale(0.7);
+  opacity: 0.32;
+}
+
+@media (max-width: 768px) {
+  .cactus-right {
+    right: -10vw;
+  }
+
+  .cactus-left {
+    left: -12vw;
+  }
+}
