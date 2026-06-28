@@ -1,6 +1,6 @@
 ﻿import { NextResponse } from "next/server";
 
-const WEBHOOK_URL = "https://maker.ga360.com.br/webhook-test/oxente-whey";
+const WEBHOOK_URL = "https://webhook.ga360.com.br/webhook/oxente-whey";
 
 type WaitlistPayload = {
   name?: string;
@@ -75,3 +75,4 @@ export async function POST(request: Request) {
 
   return NextResponse.json({ ok: true });
 }
+
