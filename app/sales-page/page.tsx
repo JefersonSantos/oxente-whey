@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./sales-page.css";
 
-const checkoutUrl = "https://example.com/checkout";
+const checkoutUrl = "https://buy.stripe.com/aFa3cxfEWgRoa8EbeiaAw00";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
