@@ -5,3 +5,5 @@
 .vercel
 .DS_Store
 *.log
+tmp/
+output/
