@@ -15,13 +15,13 @@ export function OxenteLanding() {
       className="min-h-screen overflow-x-hidden bg-[#1E3A29] text-white"
       style={{ "--flavor-color": activeFlavor.color, "--flavor-deep": activeFlavor.deep, "--flavor-accent": activeFlavor.accent } as React.CSSProperties}
     >
-      <Hero activeFlavor={activeFlavor} onExplore={() => document.getElementById("sabores")?.scrollIntoView()} />
+      <Hero activeFlavor={activeFlavor} onExplore={() => document.getElementById("lista-de-espera")?.scrollIntoView()} />
+      <WaitlistForm />
       <FlavorShowcase activeFlavorId={activeFlavor.id} onSelect={setActiveFlavor} />
       <Benefits />
       <Storytelling />
       <Lifestyle />
       <Comparison />
-      <WaitlistForm />
       <FinalCta activeFlavor={activeFlavor} />
       <SiteFooter />
     </main>
@@ -30,9 +30,9 @@ export function OxenteLanding() {
 
 function Hero({ onExplore }: { activeFlavor: Flavor; onExplore: () => void }) {
   return (
-    <section className="hero-section relative min-h-screen overflow-hidden px-5 py-12">
+    <section className="hero-section relative min-h-[760px] overflow-hidden px-5 pb-12 pt-6 md:min-h-screen md:py-12">
       <div className="sertao-texture absolute inset-0" />
-      <div className="absolute bottom-0 right-[-4vw] top-8 w-full lg:right-[4vw] lg:w-[58%]">
+      <div className="absolute bottom-0 right-[-22vw] top-24 w-[105%] opacity-45 md:right-[-8vw] md:top-12 md:w-[78%] md:opacity-75 lg:right-[4vw] lg:top-8 lg:w-[58%] lg:opacity-100">
         <Image
           src="/assets/influencer_woman_bg.png"
           alt="Atleta segurando Oxente Whey"
@@ -42,31 +42,31 @@ function Hero({ onExplore }: { activeFlavor: Flavor; onExplore: () => void }) {
           sizes="(min-width: 1024px) 58vw, 100vw"
         />
       </div>
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(30,58,41,0.98)_0%,rgba(30,58,41,0.88)_38%,rgba(30,58,41,0.2)_72%,rgba(30,58,41,0.02)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(30,58,41,0.98)_0%,rgba(30,58,41,0.88)_48%,rgba(30,58,41,0.58)_100%)] md:bg-[linear-gradient(90deg,rgba(30,58,41,0.98)_0%,rgba(30,58,41,0.88)_38%,rgba(30,58,41,0.2)_72%,rgba(30,58,41,0.02)_100%)]" />
       <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#1E3A29] to-transparent" />
-      <div className="sun-core absolute left-[24%] top-[46%] h-[36vw] max-h-[560px] min-h-[280px] w-[36vw] min-w-[280px] max-w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E58B1E] opacity-70 shadow-glow" />
+      <div className="sun-core absolute left-[42%] top-[38%] h-[72vw] max-h-[420px] min-h-[240px] w-[72vw] min-w-[240px] max-w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E58B1E] opacity-45 shadow-glow md:left-[24%] md:top-[46%] md:h-[36vw] md:max-h-[560px] md:min-h-[280px] md:w-[36vw] md:min-w-[280px] md:max-w-[560px] md:opacity-70" />
       <CactusField />
 
-      <nav className="absolute left-0 right-0 top-0 z-30 mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
-        <div className="grid h-24 w-24 place-items-center rounded-full border border-white/20 bg-[#F4E7D0] p-2 shadow-2xl shadow-black/25 md:h-28 md:w-28">
+      <nav className="absolute left-0 right-0 top-0 z-30 mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:py-5">
+        <div className="grid h-20 w-20 place-items-center rounded-full border border-white/20 bg-[#F4E7D0] p-2 shadow-2xl shadow-black/25 md:h-28 md:w-28">
           <Image src="/assets/transparent/logo.png" alt="Oxente Whey" width={160} height={160} className="h-full w-full object-contain" priority />
         </div>
         <a href="#sabores" className="rounded-full border border-white/25 bg-white/10 px-5 py-3 text-xs font-black uppercase tracking-[0.2em] backdrop-blur-xl">Sabores</a>
       </nav>
 
-      <div className="relative z-20 mx-auto grid min-h-screen w-full max-w-7xl grid-cols-1 items-center pt-20 lg:grid-cols-[0.78fr_1fr]">
+      <div className="relative z-20 mx-auto grid min-h-[720px] w-full max-w-7xl grid-cols-1 items-center pt-28 md:min-h-screen md:pt-20 lg:grid-cols-[0.78fr_1fr]">
         <div className="max-w-4xl">
           <p className="mb-5 inline-flex rounded-full border border-white/20 bg-white/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.28em] text-[#F4E7D0] backdrop-blur-md">
             Whey protein brasileiro
           </p>
-          <h1 className="max-w-4xl font-display text-[clamp(3.2rem,8.2vw,8.2rem)] uppercase leading-[0.94] text-white drop-shadow-[0_12px_30px_rgba(0,0,0,0.34)]">
+          <h1 className="max-w-4xl font-display text-[clamp(3rem,12vw,8.2rem)] uppercase leading-[0.96] text-white drop-shadow-[0_12px_30px_rgba(0,0,0,0.34)] md:leading-[0.94]">
             Proteina com a forca do Nordeste
           </h1>
           <p className="mt-8 max-w-2xl text-base font-semibold uppercase tracking-[0.26em] text-[#F4E7D0] md:text-xl">
             Energia Natural • 20g de Whey • Zero Acucar
           </p>
           <button onClick={onExplore} className="mt-10 inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-black uppercase tracking-[0.18em] text-[#1E3A29] shadow-2xl shadow-black/30">
-            Conheca os sabores <Leaf size={18} />
+            Entrar na lista <Leaf size={18} />
           </button>
         </div>
         <div aria-hidden="true" />
@@ -148,7 +148,7 @@ function Lifestyle() {
         <div>
           <p className="text-sm font-black uppercase tracking-[0.32em] text-[#E58B1E]">Lifestyle fitness</p>
           <h2 className="mt-7 font-display text-[clamp(3.2rem,7.4vw,7.5rem)] uppercase leading-[0.96]">Treino. Praia. Rua. Oxente.</h2>
-          <p className="mt-8 max-w-xl text-lg font-semibold leading-8 text-white/76 md:text-xl">Da academia ao pedal, a lata acompanha o ritmo com presenca de campanha global e alma brasileira.</p>
+          <p className="mt-5 max-w-xl text-base font-semibold leading-7 text-white/76 md:mt-8 md:text-xl md:leading-8">Da academia ao pedal, a lata acompanha o ritmo com presenca de campanha global e alma brasileira.</p>
         </div>
         <ProductLineup />
       </div>
@@ -296,27 +296,27 @@ function WaitlistForm() {
   }
 
   return (
-    <section id="lista-de-espera" className="relative z-10 overflow-hidden bg-[#1E3A29] px-5 py-28 text-white">
+    <section id="lista-de-espera" className="relative z-10 overflow-hidden bg-[#1E3A29] px-5 py-16 text-white md:py-24">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(229,139,30,0.28),transparent_30%),linear-gradient(135deg,rgba(93,58,26,0.55),transparent_42%)]" />
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 lg:grid-cols-[0.84fr_1.16fr] lg:items-center">
         <div>
-          <p className="text-sm font-black uppercase tracking-[0.32em] text-[#E58B1E]">Lancamento nacional</p>
-          <h2 className="mt-6 max-w-4xl font-display text-[clamp(3.2rem,7.4vw,7.5rem)] uppercase leading-[0.96]">
+          <p className="text-xs font-black uppercase tracking-[0.28em] text-[#E58B1E] md:text-sm md:tracking-[0.32em]">Lancamento nacional</p>
+          <h2 className="mt-5 max-w-4xl font-display text-[clamp(2.8rem,10vw,6.8rem)] uppercase leading-[0.98] md:leading-[0.96]">
             Entre na lista de espera.
           </h2>
-          <p className="mt-8 max-w-xl text-lg font-semibold leading-8 text-white/76 md:text-xl">
+          <p className="mt-5 max-w-xl text-base font-semibold leading-7 text-white/76 md:mt-8 md:text-xl md:leading-8">
             Seja avisado quando a Oxente Whey for lancada em todo o Brasil. Sem spam, so novidade boa.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="border border-white/15 bg-white/10 p-5 shadow-2xl shadow-black/25 backdrop-blur-xl md:p-8">
-          <div className="grid gap-4 md:grid-cols-2">
+        <form onSubmit={handleSubmit} className="border border-white/15 bg-white/10 p-4 shadow-2xl shadow-black/25 backdrop-blur-xl md:p-8">
+          <div className="grid gap-3 md:grid-cols-2 md:gap-4">
             <label className="block md:col-span-2">
               <span className="text-xs font-black uppercase tracking-[0.2em] text-[#F4E7D0]">Nome</span>
               <input
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                className="mt-2 w-full border border-white/15 bg-white px-4 py-4 text-base font-bold text-[#1E3A29] outline-none placeholder:text-[#1E3A29]/45"
+                className="mt-2 w-full border border-white/15 bg-white px-4 py-3.5 text-base font-bold text-[#1E3A29] outline-none placeholder:text-[#1E3A29]/45 md:py-4"
                 placeholder="Seu nome"
                 autoComplete="name"
                 required
@@ -328,7 +328,7 @@ function WaitlistForm() {
               <input
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                className="mt-2 w-full border border-white/15 bg-white px-4 py-4 text-base font-bold text-[#1E3A29] outline-none placeholder:text-[#1E3A29]/45"
+                className="mt-2 w-full border border-white/15 bg-white px-4 py-3.5 text-base font-bold text-[#1E3A29] outline-none placeholder:text-[#1E3A29]/45 md:py-4"
                 placeholder="voce@email.com"
                 type="email"
                 autoComplete="email"
@@ -341,7 +341,7 @@ function WaitlistForm() {
               <input
                 value={phone}
                 onChange={(event) => setPhone(formatBrazilPhone(event.target.value))}
-                className="mt-2 w-full border border-white/15 bg-white px-4 py-4 text-base font-bold text-[#1E3A29] outline-none placeholder:text-[#1E3A29]/45"
+                className="mt-2 w-full border border-white/15 bg-white px-4 py-3.5 text-base font-bold text-[#1E3A29] outline-none placeholder:text-[#1E3A29]/45 md:py-4"
                 placeholder="(11) 99999-9999"
                 inputMode="tel"
                 autoComplete="tel-national"
@@ -350,7 +350,7 @@ function WaitlistForm() {
             </label>
           </div>
 
-          <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm font-semibold leading-6 text-white/78">
+          <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm font-semibold leading-6 text-white/78 md:mt-5">
             <input
               checked={optin}
               onChange={(event) => setOptin(event.target.checked)}
@@ -364,7 +364,7 @@ function WaitlistForm() {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="mt-7 inline-flex w-full items-center justify-center gap-3 bg-[#E58B1E] px-7 py-5 text-sm font-black uppercase tracking-[0.2em] text-white shadow-2xl shadow-[#E58B1E]/25 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-6 inline-flex w-full items-center justify-center gap-3 bg-[#E58B1E] px-6 py-4 text-sm font-black uppercase tracking-[0.16em] text-white shadow-2xl shadow-[#E58B1E]/25 disabled:cursor-not-allowed disabled:opacity-60 md:mt-7 md:px-7 md:py-5 md:tracking-[0.2em]"
           >
             {status === "loading" ? "Enviando..." : "Entrar na lista"}
           </button>
@@ -407,6 +407,7 @@ function SiteFooter() {
 function CactusField() {
   return <div className="pointer-events-none absolute inset-0 z-10"><div className="cactus cactus-left" /><div className="cactus cactus-right" /><div className="cactus cactus-small" /></div>;
 }
+
 
 
 
